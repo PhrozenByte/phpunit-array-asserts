@@ -193,7 +193,7 @@ trait ArrayAssertsTrait
     }
 
     /**
-     * Asserts that an array has a item at a given index and that its value
+     * Asserts that an array has an item at a given index and that its value
      * passes another constraint.
      *
      * @param int               $index      the index of the item to check
@@ -210,6 +210,7 @@ trait ArrayAssertsTrait
         if (!(is_array($array) || ($array instanceof Traversable))) {
             throw InvalidArgumentException::create(3, 'array or Traversable');
         }
+
         $constraint = new ArrayHasItemWith($index, $constraint);
         PHPUnitAssert::assertThat($array, $constraint, $message);
     }

@@ -40,7 +40,7 @@ use Traversable;
  * arrays like `[ "foo", "bar" ]`. Empty arrays are considered valid, too.
  * Traversable objects must have sequential keys to be considered valid.
  * Requiring sequential keys can be disabled, causing this constraint to just
- * check for the required number of items an whether all of its items are
+ * check for the required number of items and whether all of its items are
  * considered valid.
  *
  * This constraint will fully traverse any Traversable object given. This also
@@ -170,7 +170,7 @@ class SequentialArray extends Constraint
     }
 
     /**
-     * Inspects the given data and returns meta data.
+     * Inspects the given data and returns metadata.
      *
      * The returned array consists of three items: A boolean indicating whether
      * the data structure is like a sequential array, an integer representing

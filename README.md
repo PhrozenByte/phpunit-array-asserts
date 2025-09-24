@@ -48,7 +48,7 @@ All options do the same, the only difference is that the static class and trait 
 
 The [`AssociativeArray` constraint](https://github.com/PhrozenByte/phpunit-array-asserts/blob/master/src/Constraint/AssociativeArray.php) asserts that a value is an associative array matching a given structure and that the array's items pass other constraints.
 
-Any native array and `ArrayAccess` object is considered an associative array, no matter which keys they use. However, the array's items are applied to the matching constraint (parameter `$consotraints`). By default, missing items will fail the constraint (parameter `$allowMissing`, defaults to `false`). Additional items will be ignored by default (parameter `$allowAdditional`, defaults to `true`). If you want the constraint to fail when additional items exist, set this option to `true`, however, please note that this works for native arrays only. The expected keys and constraints to apply, as well as whether missing and/or additional items should fail the constraint, are passed in the constructor. Constraints can either be arbitrary `Constraint` instances (e.g. `PHPUnit\Framework\Constraint\StringContains`), or any static value, requiring exact matches of the values.
+Any native array and `ArrayAccess` object is considered an associative array, no matter which keys they use. However, the array's items are applied to the matching constraint (parameter `$constraints`). By default, missing items will fail the constraint (parameter `$allowMissing`, defaults to `false`). Additional items will be ignored by default (parameter `$allowAdditional`, defaults to `true`). If you want the constraint to fail when additional items exist, set this option to `true`, however, please note that this works for native arrays only. The expected keys and constraints to apply, as well as whether missing and/or additional items should fail the constraint, are passed in the constructor. Constraints can either be arbitrary `Constraint` instances (e.g. `PHPUnit\Framework\Constraint\StringContains`), or any static value, requiring exact matches of the values.
 
 The `ArrayAssertsTrait` trait exposes two public methods for the `AssociativeArray` constraint: Use `ArrayAssertsTrait::assertAssociativeArray()` to perform an assertion, and `ArrayAssertsTrait::associativeArray()` to create a new instance of the `AssociativeArray` constraint.
 
@@ -201,7 +201,7 @@ new SequentialArray(
 **Example:**
 
 ```php
-$data = [
+$books = [
     "The Hitchhiker's Guide to the Galaxy",
     "The Restaurant at the End of the Universe",
     "Life, the Universe and Everything",
@@ -211,7 +211,7 @@ $data = [
 ];
 
 // asserts that `$data` is a non-empty sequential array with non-empty items
-$this->assertSequentialArray($data, 1, null, $this->logicalNot($this->isEmpty()));
+$this->assertSequentialArray($books, 1, null, $this->logicalNot($this->isEmpty()));
 ```
 
 **Debugging:**
@@ -258,7 +258,7 @@ new ArrayHasItemWith(
 **Example:**
 
 ```php
-$data = [
+$books = [
     '1979-10-12' => "The Hitchhiker's Guide to the Galaxy",
     '1980-10-00' => "The Restaurant at the End of the Universe",
     '1982-08-00' => "Life, the Universe and Everything",
@@ -267,16 +267,16 @@ $data = [
     '2009-10-12' => "And Another Thing...",
 ];
 
-// asserts that `$data` contains "Life, the Universe and Everything" as third item (i.e. at index 2)
-$this->assertArrayHasItemWith(2, "Life, the Universe and Everything");
+// asserts that `$books` contains "Life, the Universe and Everything" as third item (i.e. at index 2)
+$this->assertArrayHasItemWith(2, "Life, the Universe and Everything", $books);
 ```
 
 **Debugging:**
 
 ```php
-$data = [];
+$characters = [];
 
-$this->assertArrayHasItemWith(2, 'Arthur Dent', $data);
+$this->assertArrayHasItemWith(2, 'Arthur Dent', $characters);
 
 // Will fail with the following message:
 //

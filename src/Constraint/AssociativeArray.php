@@ -31,8 +31,8 @@ use PHPUnit\Framework\InvalidArgumentException;
  *
  * Any native array and ArrayAccess object is considered an associative array,
  * no matter which keys they use. However, the array's items are applied to
- * the matching constraint. By default, additional items will fail the
- * constraint. The same is true when items are missing.
+ * the matching constraint. By default, additional items will not fail the
+ * constraint, but missing items will fail the constraint.
  *
  * The expected keys and constraints to apply, as well as whether additional
  * and/or missing items should fail the constraint, are passed in the
