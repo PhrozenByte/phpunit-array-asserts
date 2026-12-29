@@ -19,7 +19,7 @@ jobs:
             fail-fast: false
 
         steps:
-            -   uses: actions/checkout@v2
+            -   uses: actions/checkout@v6
 
             -   name: Setup PHP
                 uses: shivammathur/setup-php@v2
@@ -36,9 +36,13 @@ jobs:
             -   name: Check PHP syntax with PHP Parallel Lint
                 run: ./vendor/bin/parallel-lint src/ tests/
 
+            -   name: Install Psalm and its plugins
+                run: >
+                    composer update --working-dir=tools/psalm --prefer-dist --no-progress --no-plugins
+                    --with "vimeo/psalm:${{ matrix.php-version == '8.4' && '~6.10' || '~4.5' }}"
+
             -   name: Run Psalm static code analysis
-                run: ./vendor/bin/psalm
-                if: contains('7.2 7.3 7.4 8.0 8.1 8.2 8.3', matrix.php-version)
+                run: ./tools/psalm/vendor/bin/psalm --config=${{ matrix.php-version == '8.4' && 'psalm-6.xml' || 'psalm.xml' }}
 
             -   name: Run PHPUnit test suite
                 run: ./vendor/bin/phpunit

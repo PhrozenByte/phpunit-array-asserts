@@ -21,6 +21,7 @@ Made with :heart: by [Daniel Rudolf](https://www.daniel-rudolf.de). `PHPUnitArra
     3. [Constraint `SequentialArray`](#constraint-sequentialarray)
     4. [Constraint `ArrayHasItemWith`](#constraint-arrayhasitemwith)
 3. [Example](#example)
+4. [Static analysis](#static-analysis)
 
 Install
 -------
@@ -363,4 +364,23 @@ class MyTest extends TestCase
         $this->assertIsBool($userData['options']['panic']);
     }
 }
+```
+
+Static analysis
+---------------
+
+Psalm 6 and PHPUnit 8 require different versions of `sebastian/diff`. To keep PHPUnit 8 available on PHP 7.2, CI installs Psalm and its plugins separately. Run `composer update` in the repository root first, then use the commands for your PHP version from the same directory.
+
+**PHP 8.4** (8.4.3 or later)
+
+```shell
+composer update --working-dir=tools/psalm --no-plugins --with "vimeo/psalm:~6.10"
+./tools/psalm/vendor/bin/psalm --config=psalm-6.xml
+```
+
+**PHP 7.2 through 8.3**
+
+```shell
+composer update --working-dir=tools/psalm --no-plugins --with "vimeo/psalm:~4.5"
+./tools/psalm/vendor/bin/psalm --config=psalm.xml
 ```

@@ -5,5 +5,7 @@
 /phpdoc.xml     export-ignore
 /phpunit.xml    export-ignore
 /psalm.xml      export-ignore
+/psalm-6.xml    export-ignore
+/tools/psalm    export-ignore
 
 *.php diff=php

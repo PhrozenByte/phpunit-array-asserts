@@ -26,6 +26,8 @@ use Traversable;
 /**
  * IteratorAggregated is a simple implementation of the IteratorAggregate
  * interface.
+ *
+ * @implements IteratorAggregate<mixed, mixed>
  */
 final class IteratorAggregated implements IteratorAggregate
 {

@@ -1,0 +1,10 @@
+{
+    "name": "phrozenbyte/phpunit-array-asserts-psalm",
+    "description": "Static analysis tools for PHPUnitArrayAssertions",
+    "license": "MIT",
+    "require": {
+        "vimeo/psalm": "^4.5 || ^6.10",
+        "psalm/plugin-phpunit": "^0.15.1 || ^0.19.7",
+        "psalm/plugin-mockery": "^0.7.0 || ^1.2"
+    }
+}
