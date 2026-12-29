@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Keep Psalm 4's checks for a library with PHP 7.2 support and YAML-loaded test fixtures. -->
+<psalm
+    errorLevel="4"
+    phpVersion="8.4"
+    ensureOverrideAttribute="false"
+    findUnusedCode="false"
+    xmlns="https://getpsalm.org/schema/config"
+    xmlns:xi="http://www.w3.org/2001/XInclude"
+>
+    <xi:include href="psalm.xml" xpointer="xpointer(/*/*)"/>
+</psalm>

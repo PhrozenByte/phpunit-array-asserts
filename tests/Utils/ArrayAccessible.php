@@ -23,6 +23,8 @@ use ArrayAccess;
 
 /**
  * ArrayAccessible is a simple implementation of the ArrayAccess interface.
+ *
+ * @implements ArrayAccess<array-key, mixed>
  */
 final class ArrayAccessible implements ArrayAccess
 {
@@ -50,6 +52,7 @@ final class ArrayAccessible implements ArrayAccess
     /**
      * {@inheritDoc}
      */
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return $this->data[$offset] ?? null;

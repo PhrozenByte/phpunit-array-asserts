@@ -14,6 +14,8 @@ desktop.ini
 /composer.phar
 /composer.lock
 /vendor
+/tools/psalm/composer.lock
+/tools/psalm/vendor
 
 # PHPUnit
 /.phpunit.result.cache

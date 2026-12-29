@@ -79,7 +79,7 @@ class ArrayAssertsTraitTest extends TestCase
             $allowAdditional
         );
 
-        $this->assertCallableThrowsNot($callableProxy, InvalidArgumentException::class);
+        $this->assertCallableThrowsNot([ $callableProxy, '__invoke' ], InvalidArgumentException::class);
         $this->assertInstanceOf(AssociativeArray::class, $callableProxy->getReturnValue());
     }
 
@@ -184,7 +184,7 @@ class ArrayAssertsTraitTest extends TestCase
         );
 
         $callableProxy = new CachedCallableProxy([ Assert::class, 'arrayHasKeyWith' ], $key, $constraint);
-        $this->assertCallableThrowsNot($callableProxy, InvalidArgumentException::class);
+        $this->assertCallableThrowsNot([ $callableProxy, '__invoke' ], InvalidArgumentException::class);
         $this->assertInstanceOf(ArrayHasKeyWith::class, $callableProxy->getReturnValue());
     }
 
@@ -276,7 +276,7 @@ class ArrayAssertsTraitTest extends TestCase
 
         $callableProxy = new CachedCallableProxy([ Assert::class, 'sequentialArray' ], ...$constraintArgs);
 
-        $this->assertCallableThrowsNot($callableProxy, InvalidArgumentException::class);
+        $this->assertCallableThrowsNot([ $callableProxy, '__invoke' ], InvalidArgumentException::class);
         $this->assertInstanceOf(SequentialArray::class, $callableProxy->getReturnValue());
     }
 
@@ -367,7 +367,7 @@ class ArrayAssertsTraitTest extends TestCase
         );
 
         $callableProxy = new CachedCallableProxy([ Assert::class, 'arrayHasItemWith' ], $index, $constraint);
-        $this->assertCallableThrowsNot($callableProxy, InvalidArgumentException::class);
+        $this->assertCallableThrowsNot([ $callableProxy, '__invoke' ], InvalidArgumentException::class);
         $this->assertInstanceOf(ArrayHasItemWith::class, $callableProxy->getReturnValue());
     }
 

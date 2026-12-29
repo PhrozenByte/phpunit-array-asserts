@@ -220,19 +220,8 @@ class SequentialArrayTest extends TestCase
     public function testIteratorWithIntermediatePointer(): void
     {
         $itemConstraint = new SequentialArray();
-        $other = new class extends ArrayIterator {
-            public function __construct()
-            {
-                parent::__construct([ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ]);
-
-                // move pointer after item #4
-                foreach ($this as $value) {
-                    if ($value === 4) {
-                        break;
-                    }
-                }
-            }
-        };
+        $other = new ArrayIterator(range(1, 10));
+        $other->seek(3);
 
         $this->assertCallableThrowsNot(
             $this->callableProxy([ $itemConstraint, 'evaluate' ], $other),
