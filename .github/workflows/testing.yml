@@ -31,7 +31,7 @@ jobs:
                 run: composer validate
 
             -   name: Install dependencies
-                run: composer update --prefer-dist --no-progress
+                run: composer update --no-progress --no-blocking
 
             -   name: Check PHP syntax with PHP Parallel Lint
                 run: ./vendor/bin/parallel-lint src/ tests/
